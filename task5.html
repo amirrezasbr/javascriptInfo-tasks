@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h1>create a tree</h1>
+    <div id="container"></div>
+
+    <script>
+      let container = document.getElementById("container");
+
+      let data = {
+        Fish: {
+          trout: "",
+          salmon: "",
+        },
+
+        Tree: {
+          Huge: {
+            sequoia: {},
+            oak: {},
+          },
+          Flowering: {
+            appleTree: {},
+            magnolia: {},
+          },
+        },
+      };
+      const createTree = (data) => {
+        let ul = document.createElement("ul");
+        if (!data || typeof data !== "object") {
+          return;
+        }
+        for (const [key, value] of Object.entries(data)) {
+          console.log("test", value.length);
+          let li = document.createElement("li");
+          li.textContent = key;
+
+          if (typeof value === "object") {
+            let childUl = createTree(value);
+            li.appendChild(childUl);
+          }
+          ul.append(li);
+        }
+        return ul;
+      };
+      let createdTree = createTree(data);
+      container.append(createdTree);
+    </script>
+  </body>
+</html>
