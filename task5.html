@@ -24,19 +24,36 @@
           },
         },
       };
+
+      const createCounter = (node) => {
+        let count = 0;
+        for (const [key, value] of Object.entries(node)) {
+          count = count + 1;
+          if (typeof value === "object") {
+            count = count + createCounter(value);
+          }
+        }
+        console.log("count4", count);
+
+        return count;
+      };
+
       const createTree = (data) => {
         let ul = document.createElement("ul");
         if (!data || typeof data !== "object") {
           return;
         }
+        let totalChildren = 0;
+
         for (const [key, value] of Object.entries(data)) {
-          console.log("test", value.length);
           let li = document.createElement("li");
           li.textContent = key;
-
-          if (typeof value === "object") {
+          let totalChildren = createCounter(data);
+          console.log("totalChildren", totalChildren);
+          if (typeof value === "object" && totalChildren > 0) {
+            li.textContent = `${key}:(${createCounter(data)})`;
             let childUl = createTree(value);
-            li.appendChild(childUl);
+            li.append(childUl);
           }
           ul.append(li);
         }
