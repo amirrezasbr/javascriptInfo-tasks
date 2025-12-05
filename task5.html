@@ -12,7 +12,6 @@
           trout: "",
           salmon: "",
         },
-
         Tree: {
           Huge: {
             sequoia: {},
@@ -27,14 +26,13 @@
 
       const createCounter = (node) => {
         let count = 0;
+
         for (const [key, value] of Object.entries(node)) {
-          count = count + 1;
-          if (typeof value === "object") {
+          if (typeof key === "string") {
+            count = 1 + count;
             count = count + createCounter(value);
           }
         }
-        console.log("count4", count);
-
         return count;
       };
 
@@ -43,15 +41,12 @@
         if (!data || typeof data !== "object") {
           return;
         }
-        let totalChildren = 0;
-
         for (const [key, value] of Object.entries(data)) {
           let li = document.createElement("li");
           li.textContent = key;
-          let totalChildren = createCounter(data);
-          console.log("totalChildren", totalChildren);
+          let totalChildren = createCounter(value);
           if (typeof value === "object" && totalChildren > 0) {
-            li.textContent = `${key}:(${createCounter(data)})`;
+            li.textContent = `${key}:(${totalChildren})`;
             let childUl = createTree(value);
             li.append(childUl);
           }
