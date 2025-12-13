@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h1>create a calendar</h1>
+    <div id="calendar"></div>
+
+    <script>
+      let calendar = document.getElementById("calendar");
+
+      const createTable = (data, day, daysInMonth) => {
+        let table = document.createElement("table");
+
+        let thead = document.createElement("thead");
+        let headerRow = document.createElement("tr");
+        data.header.forEach((day) => {
+          let th = document.createElement("th");
+          th.textContent = day;
+          headerRow.appendChild(th);
+        });
+        thead.appendChild(headerRow);
+        let tbody = document.createElement("tbody");
+        let tr = document.createElement("tr");
+
+        for (let j = 0; j < day; j++) {
+          let emmptyTd = document.createElement("td");
+          emmptyTd.textContent = "";
+          tr.append(emmptyTd);
+        }
+        for (let i = 0; i < daysInMonth; i++) {
+          let td = document.createElement("td");
+          td.textContent = i + 1;
+          tr.append(td);
+          if (tr.childElementCount === 7) {
+            tbody.appendChild(tr);
+            tr = document.createElement("tr");
+            console.log(tr, tbody, "childElementCount");
+          } else {
+          }
+        }
+        if (tr.childElementCount > 0) {
+          tbody.appendChild(tr);
+        }
+
+        table.appendChild(thead);
+        table.appendChild(tbody);
+        return table;
+      };
+
+      let data = {
+        header: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+      };
+      const day = new Date(2027, 4, 1).getDay(); // May 2027 → Friday (5)
+      const daysInMonth = new Date(2027, 5, 0).getDate(); // May 2027 → 31 days
+      let createdTable = createTable(data, day, daysInMonth);
+      calendar.append(createdTable);
+    </script>
+  </body>
+</html>
