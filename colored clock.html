@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h1>create a colored clock</h1>
+    <div id="coloredButton"></div>
+
+    <script>
+      let timeId;
+      const h = document.createElement("p");
+      h.classList = "red";
+      const m = document.createElement("p");
+      m.classList = "green";
+      const s = document.createElement("p");
+      s.classList = "purple";
+      let coloredButton = document.getElementById("coloredButton");
+      let clockDiv = document.createElement("div");
+      const startBtn = document.createElement("button");
+      startBtn.textContent = "start";
+      const stopBtn = document.createElement("button");
+      stopBtn.textContent = "stop";
+
+      clockDiv.append(h);
+      clockDiv.append(m);
+      clockDiv.append(s);
+      clockDiv.classList.add("clock");
+      coloredButton.append(clockDiv);
+      coloredButton.append(startBtn);
+      coloredButton.append(stopBtn);
+      const getTime = () => {
+        h.textContent = `${new Date().getHours()}:`;
+        m.textContent = `${new Date().getMinutes()}:`;
+        s.textContent = new Date().getSeconds();
+      };
+      startBtn.addEventListener("click", () => {
+        timeId = setInterval(() => {
+          getTime();
+        }, 1000);
+      });
+
+      stopBtn.addEventListener("click", () => {
+        clearInterval(timeId);
+      });
+    </script>
+    <style>
+      .clock {
+        display: flex;
+      }
+      .red {
+        color: red;
+      }
+      .green {
+        color: green;
+      }
+      .purple {
+        color: purple;
+      }
+    </style>
+  </body>
+</html>
