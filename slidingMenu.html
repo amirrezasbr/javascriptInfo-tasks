@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h1>Create a menu that opens/collapses on click:</h1>
+    <div id="menu"></div>
+
+    <script>
+      const menu = document.getElementById("menu");
+      const menuList = document.createElement("ul");
+      const clickAbleMenu = document.createElement("button");
+      clickAbleMenu.textContent = "Sweetties click me";
+
+      let menuItems = ["Cake", "Donut", "Honey"];
+      menuItems.forEach((item) => {
+        const menuListItem = document.createElement("li");
+        menuListItem.textContent = item;
+        menuList.append(menuListItem);
+      });
+      menuList.classList.add("hide");
+
+      menu.append(clickAbleMenu);
+      menu.append(menuList);
+
+      clickAbleMenu.addEventListener("click", () => {
+        showMenu();
+      });
+      const showMenu = () => {
+        //my way which works fine but not the best practice
+        // if (menuList.classList.contains("hide")) {
+        //   menuList.classList.remove("hide");
+        //   menuList.classList.add("show");
+        // } else {
+        //   menuList.classList.remove("show");
+        //   menuList.classList.add("hide");
+        // }
+
+        //better way using toggle
+        menuList.classList.toggle("hide");
+        menuList.classList.toggle("show");
+      };
+    </script>
+
+    <style>
+      .hide {
+        opacity: 0;
+        transition: all 1s;
+      }
+      .show {
+        opacity: 1;
+        transition: all 1s;
+      }
+    </style>
+  </body>
+</html>
