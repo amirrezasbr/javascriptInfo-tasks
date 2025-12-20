@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h1>Create a carousel of images:</h1>
+    <div class="carousel">
+      <button id="previousBtn" class="carousel-arrow prev">◀</button>
+
+      <div class="carousel-viewport">
+        <div class="carousel-track">
+          <p>first</p>
+          <p>second</p>
+          <p>third</p>
+          <p>fourth</p>
+          <p>fifth</p>
+        </div>
+      </div>
+
+      <button class="carousel-arrow next">▶</button>
+    </div>
+    <style>
+      .carousel {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+      .carousel-viewport {
+        width: 300px;
+        overflow: hidden;
+        border: 1px solid #ccc;
+      }
+      .carousel-track {
+        display: flex;
+        transition: transform 0.5s ease;
+      }
+      .carousel-track p {
+        width: 300px;
+        text-align: center;
+        flex: 0 0 300px; /* prevent flex-grow & shrink */
+        margin: 0;
+        padding: 40px;
+        box-sizing: border-box;
+        border-right: 1px solid #ccc;
+      }
+    </style>
+    <script>
+      let currentIndex = 0;
+      const track = document.querySelector(".carousel-track");
+      const totalItems = track.children.length;
+      const paraghraphWidth = track.children[0].offsetWidth;
+      const maxIndex = totalItems - 1;
+      const prevButton = document.getElementById("previousBtn");
+      const nextButton = document.querySelector(".carousel-arrow.next");
+      prevButton.addEventListener("click", () => {
+        if (currentIndex > 0) {
+          currentIndex--;
+          offset = -(currentIndex * paraghraphWidth);
+          updateCarousel();
+        } else if (currentIndex === 0) {
+          currentIndex = maxIndex;
+          offset = -(currentIndex * paraghraphWidth);
+          updateCarousel();
+        }
+      });
+      nextButton.addEventListener("click", () => {
+        if (currentIndex < maxIndex) {
+          currentIndex++;
+          offset = -(currentIndex * paraghraphWidth);
+          updateCarousel();
+        } else if (currentIndex == maxIndex) {
+          currentIndex = 0;
+          offset = -(currentIndex * paraghraphWidth);
+          updateCarousel();
+        }
+      });
+
+      let offset = -(currentIndex * paraghraphWidth);
+      const updateCarousel = () => {
+        track.style.transform = `translateX(${offset}px)`;
+      };
+      setInterval(() => {
+        if (currentIndex < maxIndex) {
+          currentIndex++;
+        } else {
+          currentIndex = 0;
+        }
+        offset = -(currentIndex * paraghraphWidth);
+        updateCarousel();
+      }, 3000);
+    </script>
+  </body>
+</html>
