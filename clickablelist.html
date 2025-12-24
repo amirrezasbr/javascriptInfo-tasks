@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <ul class="tree" id="tree">
+      <li>
+        Animals
+        <ul>
+          <li>
+            Mammals
+            <ul>
+              <li>Cows</li>
+              <li>Donkeys</li>
+              <li>Dogs</li>
+              <li>Tigers</li>
+            </ul>
+          </li>
+          <li>
+            Other
+            <ul>
+              <li>Snakes</li>
+              <li>Birds</li>
+              <li>Lizards</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>
+        Fishes
+        <ul>
+          <li>
+            Aquarium
+            <ul>
+              <li>Guppy</li>
+              <li>Angelfish</li>
+            </ul>
+          </li>
+          <li>
+            Sea
+            <ul>
+              <li>Sea trout</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <style>
+      .tree,
+      .tree ul {
+        margin: 0;
+        padding: 0;
+      }
+
+      .tree ul {
+        margin-left: 20px;
+      }
+      .tree span {
+        cursor: pointer;
+      }
+    </style>
+
+    <script>
+      const ul = document.getElementsByTagName("ul");
+      const li = document.getElementsByTagName("li");
+      const tree = document.getElementById("tree");
+      Array.from(li).forEach((element) => {
+        let span = document.createElement("span");
+        element.prepend(span);
+        span.append(span.nextSibling);
+      });
+
+      tree.addEventListener("click", (e) => {
+        if (e.target.tagName !== "SPAN") {
+          return;
+        }
+        const childUl = e.target.parentNode.querySelector("ul");
+        console.log("clicked", e.target.tagName !== "SPAN", childUl);
+
+        if (!childUl) {
+          return;
+        }
+        childUl.hidden = !childUl.hidden;
+      });
+    </script>
+  </body>
+</html>
