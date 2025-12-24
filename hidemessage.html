@@ -79,7 +79,6 @@
       buttons.forEach((button) => {
         button.addEventListener("click", (e) => {
           const div = e.currentTarget.closest("div");
-          console.log("div", div);
           div.remove();
         });
       });
